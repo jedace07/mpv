@@ -52,6 +52,7 @@ extern "C" {
  * Direct3D 11: via MPV_RENDER_API_TYPE_D3D11, see render_d3d11.h header.
  * OpenGL: via MPV_RENDER_API_TYPE_OPENGL, see render_gl.h header.
  * Software: via MPV_RENDER_API_TYPE_SW, see section "Software renderer"
+ * Vulkan: via MPV_RENDER_API_TYPE_VULKAN, see render_vk.h header.
  *
  * Renderers
  * ---------
@@ -463,6 +464,26 @@ typedef enum mpv_render_param_type {
      * Ignored with MPV_RENDER_API_TYPE_SW.
      */
     MPV_RENDER_PARAM_RENDERER = 23,
+    /**
+     * Required parameters for initializing the Vulkan renderer. Valid for
+     * mpv_render_context_create().
+     * Type: mpv_vulkan_init_params*
+     * See render_vk.h header.
+     */
+    MPV_RENDER_PARAM_VULKAN_INIT_PARAMS = 24,
+    /**
+     * Describes a Vulkan render target. Valid for mpv_render_context_render().
+     * Type: mpv_vulkan_fbo*
+     * See render_vk.h header.
+     */
+    MPV_RENDER_PARAM_VULKAN_FBO = 25,
+    /**
+     * Optional semaphores to synchronize with the Vulkan render target. Valid
+     * for mpv_render_context_render().
+     * Type: mpv_vulkan_sync*
+     * See render_vk.h header.
+     */
+    MPV_RENDER_PARAM_VULKAN_SYNC = 26,
 } mpv_render_param_type;
 
 /**
@@ -511,6 +532,8 @@ typedef struct mpv_render_param {
 #define MPV_RENDER_API_TYPE_OPENGL "opengl"
 // See section "Software renderer"
 #define MPV_RENDER_API_TYPE_SW "sw"
+// See render_vk.h
+#define MPV_RENDER_API_TYPE_VULKAN "vulkan"
 
 /**
  * Predefined values for MPV_RENDER_PARAM_RENDERER.
