@@ -174,6 +174,16 @@ if get_option('libmpv')
                      include_directories: incdir, dependencies: libmpv_dep)
     test('libmpv-encode', exe, suite: 'libmpv')
 
+    if features['vulkan']
+        exe = executable('libmpv-render-vk', 'libmpv_render_vk.c',
+                         include_directories: incdir,
+                         dependencies: [libmpv_dep, vulkan])
+        foreach renderer : ['gpu-next', 'gpu']
+            test('libmpv-render-vk-' + renderer, exe, args: renderer,
+                 suite: 'libmpv')
+        endforeach
+    endif
+
     mpvlib = libmpv
     shared = get_option('default_library') == 'shared'
     if get_option('default_library') == 'both'
